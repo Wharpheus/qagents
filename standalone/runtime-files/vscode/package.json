@@ -152,7 +152,7 @@
 		"@vscode/vsce": "^3.2.1"
 	},
 	"dependencies": {
-		"chart.js": "^4.4.6",
+		"chart.js": "^4.5.1",
 		"lodash": "^4.17.21"
 	},
 	"repository": {
