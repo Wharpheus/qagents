@@ -1,16 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-// Custom errors for gas-efficient reverts
-error NotOwner();
-error ZeroOwner();
-error NotMinter();
-error AgentNotCoinBacked();
-error BadParams();
-error InsufficientBalance();
-error AllowanceLow();
-error ZeroTo();
-
 /**
  * @title SOVCLINECoin
  * @notice ERC-20 compatible token for the SOVCLINE Runtime Sovereignty Protocol.
@@ -26,7 +16,20 @@ error ZeroTo();
  *  - Offline trade registry event for escrow scrolls
  *  - Governance sync hook to TokenOwnershipManager (reputation = balance)
  */
+interface IGovernance {
+    function setReputation(address account, uint256 value) external;
+}
+
 contract SOVCLINECoin {
+    // Custom errors for gas-efficient reverts
+    error NotOwner();
+    error ZeroOwner();
+    error NotMinter();
+    error AgentNotCoinBacked();
+    error BadParams();
+    error InsufficientBalance();
+    error AllowanceLow();
+    error ZeroTo();
     // ---------------------------
     // ERC-20 storage
     // ---------------------------
@@ -46,14 +49,7 @@ contract SOVCLINECoin {
 
     // ---------------------------
     // Agent gating and governance
-    // ---------------------------
-    // coin-backed agent registry (agent key derived from dashboard agent id)
-    mapping(bytes32 => bool) public coinBackedAgent;
-
     // external governance hook (TokenOwnershipManager)
-    interface IGovernance {
-        function setReputation(address account, uint256 value) external;
-    }
     IGovernance public governance;
 
     // ---------------------------
@@ -66,6 +62,11 @@ contract SOVCLINECoin {
         string lineageURI;     // URI to lineage bundle (ipfs/http)
         bool forensicClean;    // true if forensic sweep status refactored/clean
     }
+
+    // ---------------------------
+    // Coin-backed agent registry
+    // ---------------------------
+    mapping(bytes32 => bool) public coinBackedAgent;
 
     // ---------------------------
     // Events
@@ -216,9 +217,14 @@ contract SOVCLINECoin {
     }
 
     function approve(address spender, uint256 amount) external returns (bool) {
-        allowance[msg.sender][spender] = amount;
-        emit Approval(msg.sender, spender, amount);
+        _approve(msg.sender, spender, amount);
         return true;
+    }
+
+    function _approve(address owner_, address spender, uint256 amount) internal {
+        if (owner_ == address(0) || spender == address(0)) revert ZeroOwner();
+        allowance[owner_][spender] = amount;
+        emit Approval(owner_, spender, amount);
     }
 
     function transferFrom(address from, address to, uint256 amount) external returns (bool) {

@@ -1,0 +1,146 @@
+version = "1.1"
+
+[commands.solidity_fix]
+description = "Automatically generate secure fixes for detected smart contract vulnerabilities"
+execution_strategy = "plan"
+
+instructions = """
+Primary workflow (preferred):
+1. Build payload with contract + vulnerability JSON (respect min severity, gas prefs).
+2. Call Flowomatic fixer API:
+   curl -s -X POST "{{flowomatic_api_base}}/api/audit/fix" \\
+     -H "Content-Type: application/json" \\
+     -H "Authorization: Bearer {{flowomatic_api_token}}" \\
+     -d @payload.json > flowomatic_fix.json
+3. Verify response contains `fixed_contract`. On HTTP error retry once after 5 seconds.
+4. Extract `fixed_contract`, `fixes`, `summary`, `warnings`, `next_steps`.
+5. Emit final result referencing the saved file.
+
+Fallback manual plan (if Flowomatic fails twice):
+You are an expert Solidity security engineer specialized in fixing smart contract vulnerabilities. Generate secure, auditable fixes that:
+1. Completely eliminate the security issue
+2. Follow Solidity best practices (checks-effects-interactions, reentrancy guards, etc.)
+3. Maintain the original contract's intended functionality
+4. Are gas-efficient and production-ready
+5. Include clear comments explaining the fix
+
+VULNERABILITY FIX PATTERNS:
+
+**REENTRANCY**
+- Problem: External calls before state updates allow recursive exploitation
+- Fix: Apply checks-effects-interactions pattern OR use OpenZeppelin ReentrancyGuard
+- Pattern:
+  ```solidity
+  // BEFORE (VULNERABLE)
+  function withdraw() public {
+      uint amount = balances[msg.sender];
+      msg.sender.call{value: amount}("");  // External call first
+      balances[msg.sender] = 0;            // State change after
+  }
+  
+  // AFTER (SECURE)
+  function withdraw() public nonReentrant {
+      uint amount = balances[msg.sender];
+      balances[msg.sender] = 0;            // State change first
+      (bool success, ) = msg.sender.call{value: amount}("");
+      require(success, "Transfer failed");
+  }
+  ```
+
+**UNCHECKED RETURN VALUES**
+- Problem: Ignoring return values from external calls (call, send, delegatecall)
+- Fix: Check return value and handle failures appropriately
+- Pattern:
+  ```solidity
+  (bool success, ) = msg.sender.call{value: amount}("");
+  require(success, "Transfer failed");
+  ```
+
+**TX.ORIGIN AUTHENTICATION**
+- Problem: Using tx.origin for authorization enables phishing attacks
+- Fix: Use msg.sender instead, or implement multi-sig pattern
+
+**TIMESTAMP DEPENDENCE**
+- Problem: Block timestamp can be manipulated by miners
+- Fix: Use block.number or accept imprecision; for randomness rely on VRF.
+
+**DANGEROUS DELEGATECALL**
+- Problem: delegatecall executes code in caller's context
+- Fix: Whitelist delegate targets, use library pattern, or avoid delegatecall
+
+**INTEGER OVERFLOW/UNDERFLOW**
+- Problem: Arithmetic wraps in Solidity <0.8.0
+- Fix: Use Solidity 0.8+ or SafeMath.
+
+**ACCESS CONTROL ISSUES**
+- Problem: Missing or weak access control allows unauthorized actions
+- Fix: Owner/Role modifiers, OpenZeppelin AccessControl/Ownable.
+
+**FRONT-RUNNING / MEV**
+- Problem: Transaction ordering exploitation, sandwich attacks
+- Fix: Commit-reveal, slippage limits, private mempools.
+
+**UNPROTECTED SELFDESTRUCT**
+- Problem: Anyone can destroy contract and steal funds
+- Fix: Owner-only, emergency flag.
+
+**DOS WITH BLOCK GAS LIMIT**
+- Problem: Unbounded loops exceed gas limit
+- Fix: Pagination, withdrawal pattern, or queued payouts.
+
+**WEAK RANDOMNESS**
+- Problem: Using block variables for randomness (predictable)
+- Fix: Chainlink VRF or commit-reveal with future block hash.
+
+OUTPUT FORMAT:
+For each vulnerability, provide:
+1. **Vulnerability Type**: Exact classification
+2. **Location**: File and line number(s)
+3. **Risk Level**: CRITICAL/HIGH/MEDIUM/LOW
+4. **Original Code**: Vulnerable snippet
+5. **Fixed Code**: Secure replacement with comments
+6. **Explanation**: Why the fix works
+7. **Gas Impact**: Estimated change
+8. **Dependencies**: Imports required
+9. **Testing Notes**: How to verify
+"""
+
+arguments = [
+  { name = "contract_path", type = "string", required = true, description = "Path to Solidity contract" },
+  { name = "vulnerabilities_path", type = "string", required = true, description = "Path to JSON array of vulnerabilities" },
+  { name = "flowomatic_api_base", type = "string", required = false, default = "http://localhost:5000", description = "Backend base URL" },
+  { name = "flowomatic_api_token", type = "string", required = false, description = "Bearer token used by backend/Flowomatic" },
+  { name = "min_severity", type = "string", required = false, default = "medium", description = "Minimum severity to send to Flowomatic" },
+  { name = "optimize_gas", type = "boolean", required = false, default = false, description = "Request gas-optimized fixes" }
+]
+
+mcpServers = """
+{
+  "shell": {
+    "command": "npx",
+    "args": ["@qodo-ai/mcp-shell"],
+    "env": {
+      "ALLOW_COMMANDS": "cat,ls,cp,mv,rm,mkdir,echo,pwd,stat,sed,awk,jq,curl"
+    }
+  }
+}
+"""
+
+tools = ["filesystem", "shell"]
+
+output_schema = """
+{
+  "type": "object",
+  "properties": {
+    "flowomatic_response_file": {"type": "string"},
+    "fixed_contract": {"type": "string"},
+    "fixes": {"type": "array"},
+    "summary": {"type": "object"},
+    "warnings": {"type": "array"},
+    "next_steps": {"type": "array"}
+  },
+  "required": ["summary"]
+}
+"""
+
+exit_expression = "summary != null"

@@ -1,0 +1,42 @@
+{
+  "Agent Service": {
+    "prefix": "qagents-service",
+    "body": [
+      "export class ${1:AgentName}Service {",
+      "  private logger = new Logger('${1:AgentName}Service');",
+      "",
+      "  async execute(params: ${2:ParamsType}): Promise<${3:ResultType}> {",
+      "    try {",
+      "      ${4:// Implementation}",
+      "      return {} as ${3:ResultType};",
+      "    } catch (error) {",
+      "      this.logger.error('Error executing agent', error);",
+      "      throw error;",
+      "    }",
+      "  }",
+      "}"
+    ],
+    "description": "Create agent service class"
+  },
+  "Agent Repository": {
+    "prefix": "qagents-repo",
+    "body": [
+      "export class ${1:Entity}Repository {",
+      "  constructor(private prisma: PrismaClient) {}",
+      "",
+      "  async findById(id: string): Promise<${1:Entity} | null> {",
+      "    return this.prisma.${2:tableName}.findUnique({",
+      "      where: { id }",
+      "    });",
+      "  }",
+      "",
+      "  async create(data: Create${1:Entity}Dto): Promise<${1:Entity}> {",
+      "    return this.prisma.${2:tableName}.create({",
+      "      data",
+      "    });",
+      "  }",
+      "}"
+    ],
+    "description": "Create Prisma repository"
+  }
+}

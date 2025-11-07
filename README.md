@@ -23,9 +23,26 @@ Qodo Agents are configurable AI workflows that combine:
 - Node.js 18+ and npm
 - Git for version control
 
-## Quickstart
+# API testing and CI quickstart
 
-[See the Qodo Command Quickstart and setup documentation](https://docs.qodo.ai/qodo-documentation/qodo-command/getting-started/setup-and-quickstart) to learn how to setup Qodo Command and start using agents.
+- Start API locally (default port 3000):
+  - export API_TOKEN=test-token
+  - npm --prefix standalone/runtime-files run api:start
+
+- Lint OpenAPI (Redocly):
+  - npm --prefix standalone/runtime-files run spec:lint
+
+- Run Schemathesis against the running server (choose one auth method):
+  - npm --prefix standalone/runtime-files run spec:fuzz -- --base-url=http://localhost:3000 -H "Authorization: Bearer test-token"
+  - npm --prefix standalone/runtime-files run spec:fuzz -- --base-url=http://localhost:3000 -H "x-agent-key: 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+
+- Run Node tests:
+  - npm --prefix standalone/runtime-files test
+
+Notes:
+- OpenAPI spec path: standalone/runtime-files/api/openapi.yaml
+- Server entry: standalone/runtime-files/api/server.ts (started via ts-node loader)
+- The Schemathesis script uses Docker image schemathesis/schemathesis:latest and forwards any extra args passed after "--".
 
 ## How to Use an Existing Agent
 
@@ -139,6 +156,10 @@ qodo my_agent --ci --set input1=0.9 --set input2="test"
 ## Example Agents
 
 These agents demonstrate core patterns and best practices for the Qodo framework.
+
+### Flowomatic-Powered Agents
+- **[Flowomatic Analyzer](agents/flowomatic-analyzer/)** - Calls the backend Flowomatic AI analyzer and saves structured results for downstream workflows.
+- **[Solidity Security Fixer](agents/solidity-security-fixer/)** - Now prefers the Flowomatic Elite fixer API and falls back to manual best-practice patterns when needed.
 
 ### Development Workflow Agents
 - **[Code Review](agents/code-review/)** - Comprehensive code review with Qodo Merge integration

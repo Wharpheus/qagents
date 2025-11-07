@@ -1,0 +1,31 @@
+{
+  "Agent Configuration": {
+    "prefix": "agent-config",
+    "body": [
+      "name = \"${1:agent-name}\"",
+      "description = \"${2:Agent description}\"",
+      "version = \"${3:1.0.0}\"",
+      "author = \"${4:Your Name}\"",
+      "",
+      "[triggers]",
+      "events = [${5:\"pull_request\", \"push\"}]",
+      "",
+      "[configuration]",
+      "enabled = ${6:true}",
+      "",
+      "[permissions]",
+      "contents = \"${7:read}\"",
+      "pull-requests = \"${8:write}\""
+    ],
+    "description": "Create agent TOML configuration"
+  },
+  "Agent Trigger": {
+    "prefix": "agent-trigger",
+    "body": [
+      "[triggers]",
+      "events = [${1:\"pull_request\"}]",
+      "branches = [${2:\"main\", \"develop\"}]"
+    ],
+    "description": "Add agent trigger configuration"
+  }
+}

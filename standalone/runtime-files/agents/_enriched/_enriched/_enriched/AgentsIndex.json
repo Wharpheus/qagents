@@ -1,0 +1,474 @@
+
+// ===== QODO AI AGENT ENHANCED =====
+// File: AgentsIndex.json
+// Capabilities: Advanced code generation with context awareness, Multi-language support (Solidity, JavaScript, Python, etc.), Real-time collaboration and pair programming
+// Integration: Enhanced concept relationship mapping, Token-gated premium features, Advanced Solidity troubleshooting, Real-time metrics and monitoring
+// =================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+{
+  "generatedAt": "2025-10-08T22:00:00.000Z",
+  "count": 24,
+  "agents": [
+    {
+      "runtimeId": "CodeDocumentationAgent.ts",
+      "file": "CodeDocumentationAgent.ts_Agent.ts",
+      "path": "./CodeDocumentationAgent.ts_Agent.ts",
+      "exports": [
+        "run",
+        "buildPayload"
+      ],
+      "provenance": {
+        "quarantine": {
+          "runtimeId": "CodeDocumentationAgent.ts",
+          "sourceDocx": "standalone/runtime-files/quarantine/CodeDocumentationAgent.ts.docx",
+          "markdown": "standalone/runtime-files/quarantine/CodeDocumentationAgent.ts.md",
+          "agentTs": "standalone/runtime-files/agents/CodeDocumentationAgent.ts_Agent.ts",
+          "metrics": {
+            "entropy": 0.623,
+            "branches": 3
+          },
+          "manifestFlagged": false,
+          "generatedAt": "2025-09-23T21:20:58.915Z"
+        }
+      }
+    },
+    {
+      "runtimeId": "DeploymentAgent.ts",
+      "file": "DeploymentAgent.ts_Agent.ts",
+      "path": "./DeploymentAgent.ts_Agent.ts",
+      "exports": [
+        "run",
+        "buildPayload"
+      ],
+      "provenance": {
+        "stagingOrCopilot": {
+          "runtimeId": "DeploymentAgent.ts",
+          "sourceDocx": "standalone/runtime-files/copilot-agent-runtime/agents/DeploymentAgent.ts.docx",
+          "markdown": "standalone/runtime-files/copilot-agent-runtime/agents/DeploymentAgent.ts.md",
+          "agentTs": "standalone/runtime-files/agents/DeploymentAgent.ts_Agent.ts",
+          "generatedAt": "2025-09-23T21:22:32.639Z"
+        }
+      }
+    },
+    {
+      "runtimeId": "DeploymentAgent",
+      "file": "DeploymentAgent_Agent.ts",
+      "path": "./DeploymentAgent_Agent.ts",
+      "exports": [
+        "run",
+        "buildPayload"
+      ],
+      "provenance": {
+        "stagingOrCopilot": {
+          "runtimeId": "DeploymentAgent",
+          "sourceDocx": "standalone/runtime-files/copilot-agent-runtime/agents/DeploymentAgent.ts.docx",
+          "markdown": "standalone/runtime-files/copilot-agent-runtime/agents/DeploymentAgent.md",
+          "agentTs": "standalone/runtime-files/agents/DeploymentAgent_Agent.ts",
+          "generatedAt": "2025-09-23T21:23:47.705Z"
+        }
+      }
+    },
+    {
+      "runtimeId": "LandingPageAgent.ts",
+      "file": "LandingPageAgent.ts_Agent.ts",
+      "path": "./LandingPageAgent.ts_Agent.ts",
+      "exports": [
+        "run",
+        "buildPayload"
+      ],
+      "provenance": {
+        "stagingOrCopilot": {
+          "runtimeId": "LandingPageAgent.ts",
+          "sourceDocx": "standalone/runtime-files/copilot-agent-runtime/agents/LandingPageAgent.ts.docx",
+          "markdown": "standalone/runtime-files/copilot-agent-runtime/agents/LandingPageAgent.ts.md",
+          "agentTs": "standalone/runtime-files/agents/LandingPageAgent.ts_Agent.ts",
+          "generatedAt": "2025-09-23T21:22:32.645Z"
+        }
+      }
+    },
+    {
+      "runtimeId": "LandingPageAgent",
+      "file": "LandingPageAgent_Agent.ts",
+      "path": "./LandingPageAgent_Agent.ts",
+      "exports": [
+        "run",
+        "buildPayload"
+      ],
+      "provenance": {
+        "stagingOrCopilot": {
+          "runtimeId": "LandingPageAgent",
+          "sourceDocx": "standalone/runtime-files/copilot-agent-runtime/agents/LandingPageAgent.ts.docx",
+          "markdown": "standalone/runtime-files/copilot-agent-runtime/agents/LandingPageAgent.md",
+          "agentTs": "standalone/runtime-files/agents/LandingPageAgent_Agent.ts",
+          "generatedAt": "2025-09-23T21:23:47.716Z"
+        }
+      }
+    },
+    {
+      "runtimeId": "MintNFTAgent.ts",
+      "file": "MintNFTAgent.ts_Agent.ts",
+      "path": "./MintNFTAgent.ts_Agent.ts",
+      "exports": [
+        "run",
+        "buildPayload"
+      ],
+      "provenance": {
+        "stagingOrCopilot": {
+          "runtimeId": "MintNFTAgent.ts",
+          "sourceDocx": "standalone/runtime-files/copilot-agent-runtime/agents/MintNFTAgent.ts.docx",
+          "markdown": "standalone/runtime-files/copilot-agent-runtime/agents/MintNFTAgent.ts.md",
+          "agentTs": "standalone/runtime-files/agents/MintNFTAgent.ts_Agent.ts",
+          "generatedAt": "2025-09-23T21:22:32.652Z"
+        }
+      }
+    },
+    {
+      "runtimeId": "MintNFTAgent",
+      "file": "MintNFTAgent_Agent.ts",
+      "path": "./MintNFTAgent_Agent.ts",
+      "exports": [
+        "run",
+        "buildPayload"
+      ],
+      "provenance": {
+        "stagingOrCopilot": {
+          "runtimeId": "MintNFTAgent",
+          "sourceDocx": "standalone/runtime-files/copilot-agent-runtime/agents/MintNFTAgent.ts.docx",
+          "markdown": "standalone/runtime-files/copilot-agent-runtime/agents/MintNFTAgent.md",
+          "agentTs": "standalone/runtime-files/agents/MintNFTAgent_Agent.ts",
+          "generatedAt": "2025-09-23T21:23:47.727Z"
+        }
+      }
+    },
+    {
+      "runtimeId": "Security Suite Logic",
+      "file": "Security Suite Logic_Agent.ts",
+      "path": "./Security Suite Logic_Agent.ts",
+      "exports": [
+        "run",
+        "buildPayload"
+      ],
+      "provenance": {
+        "stagingOrCopilot": {
+          "runtimeId": "Security Suite Logic",
+          "sourceDocx": "standalone/deploy/staging/Security Suite Logic.docx",
+          "markdown": "standalone/deploy/staging/Security Suite Logic.md",
+          "agentTs": "standalone/runtime-files/agents/Security Suite Logic_Agent.ts",
+          "generatedAt": "2025-09-24T18:15:11.391Z"
+        }
+      }
+    },
+    {
+      "runtimeId": "Security_Automation_Suite",
+      "file": "Security_Automation_Suite_Agent.ts",
+      "path": "./Security_Automation_Suite_Agent.ts",
+      "exports": [
+        "run",
+        "buildPayload"
+      ],
+      "provenance": {
+        "stagingOrCopilot": {
+          "runtimeId": "Security_Automation_Suite",
+          "sourceDocx": "standalone/deploy/staging/Security_Automation_Suite.docx",
+          "markdown": "standalone/deploy/staging/Security_Automation_Suite.md",
+          "agentTs": "standalone/runtime-files/agents/Security_Automation_Suite_Agent.ts",
+          "generatedAt": "2025-09-24T17:15:11.968Z"
+        }
+      }
+    },
+    {
+      "runtimeId": "Security_Logic_2",
+      "file": "Security_Logic_2_Agent.ts",
+      "path": "./Security_Logic_2_Agent.ts",
+      "exports": [
+        "run",
+        "buildPayload"
+      ],
+      "provenance": {
+        "stagingOrCopilot": {
+          "runtimeId": "Security_Logic_2",
+          "sourceDocx": "standalone/deploy/staging/Security_Logic_2.docx",
+          "markdown": "standalone/deploy/staging/Security_Logic_2.md",
+          "agentTs": "standalone/runtime-files/agents/Security_Logic_2_Agent.ts",
+          "generatedAt": "2025-09-24T19:05:12.754Z"
+        }
+      }
+    },
+    {
+      "runtimeId": "SmartContractAgent.test.ts",
+      "file": "SmartContractAgent.test.ts_Agent.ts",
+      "path": "./SmartContractAgent.test.ts_Agent.ts",
+      "exports": [
+        "run",
+        "buildPayload"
+      ],
+      "provenance": {
+        "stagingOrCopilot": {
+          "runtimeId": "SmartContractAgent.test.ts",
+          "sourceDocx": "standalone/runtime-files/copilot-agent-runtime/agents/SmartContractAgent.test.ts.docx",
+          "markdown": "standalone/runtime-files/copilot-agent-runtime/agents/SmartContractAgent.test.ts.md",
+          "agentTs": "standalone/runtime-files/agents/SmartContractAgent.test.ts_Agent.ts",
+          "generatedAt": "2025-09-23T21:22:32.657Z"
+        }
+      }
+    },
+    {
+      "runtimeId": "SmartContractAgent.test",
+      "file": "SmartContractAgent.test_Agent.ts",
+      "path": "./SmartContractAgent.test_Agent.ts",
+      "exports": [
+        "run",
+        "buildPayload"
+      ],
+      "provenance": {
+        "stagingOrCopilot": {
+          "runtimeId": "SmartContractAgent.test",
+          "sourceDocx": "standalone/runtime-files/copilot-agent-runtime/agents/SmartContractAgent.test.ts.docx",
+          "markdown": "standalone/runtime-files/copilot-agent-runtime/agents/SmartContractAgent.test.md",
+          "agentTs": "standalone/runtime-files/agents/SmartContractAgent.test_Agent.ts",
+          "generatedAt": "2025-09-23T21:23:47.734Z"
+        }
+      }
+    },
+    {
+      "runtimeId": "SmartContractAgent.ts",
+      "file": "SmartContractAgent.ts_Agent.ts",
+      "path": "./SmartContractAgent.ts_Agent.ts",
+      "exports": [
+        "run",
+        "buildPayload"
+      ],
+      "provenance": {
+        "stagingOrCopilot": {
+          "runtimeId": "SmartContractAgent.ts",
+          "sourceDocx": "standalone/runtime-files/copilot-agent-runtime/agents/SmartContractAgent.ts.docx",
+          "markdown": "standalone/runtime-files/copilot-agent-runtime/agents/SmartContractAgent.ts.md",
+          "agentTs": "standalone/runtime-files/agents/SmartContractAgent.ts_Agent.ts",
+          "generatedAt": "2025-09-23T21:22:32.665Z"
+        }
+      }
+    },
+    {
+      "runtimeId": "SmartContractAgent",
+      "file": "SmartContractAgent_Agent.ts",
+      "path": "./SmartContractAgent_Agent.ts",
+      "exports": [
+        "run",
+        "buildPayload"
+      ],
+      "provenance": {
+        "stagingOrCopilot": {
+          "runtimeId": "SmartContractAgent",
+          "sourceDocx": "standalone/runtime-files/copilot-agent-runtime/agents/SmartContractAgent.ts.docx",
+          "markdown": "standalone/runtime-files/copilot-agent-runtime/agents/SmartContractAgent.md",
+          "agentTs": "standalone/runtime-files/agents/SmartContractAgent_Agent.ts",
+          "generatedAt": "2025-09-23T21:23:47.741Z"
+        }
+      }
+    },
+    {
+      "runtimeId": "agent_scaffolding_blueprint_3856f6",
+      "file": "agent_scaffolding_blueprint_3856f6_Agent.ts",
+      "path": "./agent_scaffolding_blueprint_3856f6_Agent.ts",
+      "exports": [
+        "run",
+        "buildPayload"
+      ],
+      "provenance": {
+        "stagingOrCopilot": {
+          "runtimeId": "agent_scaffolding_blueprint_3856f6",
+          "sourceDocx": "standalone/deploy/staging/agent_scaffolding_blueprint_3856f6_Agent.ts.docx",
+          "markdown": "standalone/deploy/staging/agent_scaffolding_blueprint_3856f6.md",
+          "agentTs": "standalone/runtime-files/agents/agent_scaffolding_blueprint_3856f6_Agent.ts",
+          "generatedAt": "2025-09-23T21:22:32.549Z"
+        }
+      }
+    },
+    {
+      "runtimeId": "elite_runtime_coding_agent_A1.ts",
+      "file": "elite_runtime_coding_agent_A1.ts_Agent.ts",
+      "path": "./elite_runtime_coding_agent_A1.ts_Agent.ts",
+      "exports": [
+        "run",
+        "buildPayload"
+      ],
+      "provenance": {
+        "quarantine": {
+          "runtimeId": "elite_runtime_coding_agent_A1.ts",
+          "sourceDocx": "standalone/runtime-files/quarantine/elite_runtime_coding_agent_A1.ts.docx",
+          "markdown": "standalone/runtime-files/quarantine/elite_runtime_coding_agent_A1.ts.md",
+          "agentTs": "standalone/runtime-files/agents/elite_runtime_coding_agent_A1.ts_Agent.ts",
+          "metrics": {
+            "entropy": 0.568,
+            "branches": 7
+          },
+          "manifestFlagged": false,
+          "generatedAt": "2025-09-23T21:20:59.095Z"
+        }
+      }
+    },
+    {
+      "runtimeId": "landing_page_generation_workflow_24aea5",
+      "file": "landing_page_generation_workflow_24aea5_Agent.ts",
+      "path": "./landing_page_generation_workflow_24aea5_Agent.ts",
+      "exports": [
+        "run",
+        "buildPayload"
+      ],
+      "provenance": {
+        "stagingOrCopilot": {
+          "runtimeId": "landing_page_generation_workflow_24aea5",
+          "sourceDocx": "standalone/deploy/staging/landing_page_generation_workflow_24aea5_Agent.ts.docx",
+          "markdown": "standalone/deploy/staging/landing_page_generation_workflow_24aea5.md",
+          "agentTs": "standalone/runtime-files/agents/landing_page_generation_workflow_24aea5_Agent.ts",
+          "generatedAt": "2025-09-23T21:22:32.558Z"
+        }
+      }
+    },
+    {
+      "runtimeId": "mindmap_intent_parsing_enhancement_2eb6ad_Agent.test.ts",
+      "file": "mindmap_intent_parsing_enhancement_2eb6ad_Agent.test.ts_Agent.ts",
+      "path": "./mindmap_intent_parsing_enhancement_2eb6ad_Agent.test.ts_Agent.ts",
+      "exports": [
+        "run",
+        "buildPayload"
+      ],
+      "provenance": {
+        "quarantine": {
+          "runtimeId": "mindmap_intent_parsing_enhancement_2eb6ad_Agent.test.ts",
+          "sourceDocx": "standalone/runtime-files/quarantine/mindmap_intent_parsing_enhancement_2eb6ad_Agent.test.ts.docx",
+          "markdown": "standalone/runtime-files/quarantine/mindmap_intent_parsing_enhancement_2eb6ad_Agent.test.ts.md",
+          "agentTs": "standalone/runtime-files/agents/mindmap_intent_parsing_enhancement_2eb6ad_Agent.test.ts_Agent.ts",
+          "metrics": {
+            "entropy": 0.596,
+            "branches": 6
+          },
+          "manifestFlagged": false,
+          "generatedAt": "2025-09-23T21:20:59.127Z"
+        }
+      }
+    },
+    {
+      "runtimeId": "mindmap_intent_parsing_enhancement_2eb6ad_Agent.test",
+      "file": "mindmap_intent_parsing_enhancement_2eb6ad_Agent.test_Agent.ts",
+      "path": "./mindmap_intent_parsing_enhancement_2eb6ad_Agent.test_Agent.ts",
+      "exports": [
+        "run",
+        "buildPayload"
+      ],
+      "provenance": {
+        "quarantine": {
+          "runtimeId": "mindmap_intent_parsing_enhancement_2eb6ad_Agent.test",
+          "sourceDocx": "standalone/runtime-files/quarantine/mindmap_intent_parsing_enhancement_2eb6ad_Agent.test.ts.docx",
+          "markdown": "standalone/runtime-files/quarantine/mindmap_intent_parsing_enhancement_2eb6ad_Agent.test.md",
+          "agentTs": "standalone/runtime-files/agents/mindmap_intent_parsing_enhancement_2eb6ad_Agent.test_Agent.ts",
+          "metrics": {
+            "entropy": 0.596,
+            "branches": 6
+          },
+          "manifestFlagged": false,
+          "generatedAt": "2025-09-23T21:25:13.522Z"
+        }
+      }
+    },
+    {
+      "runtimeId": "nft_minting_transaction_flow_60471c",
+      "file": "nft_minting_transaction_flow_60471c_Agent.ts",
+      "path": "./nft_minting_transaction_flow_60471c_Agent.ts",
+      "exports": [
+        "run",
+        "buildPayload"
+      ],
+      "provenance": {
+        "stagingOrCopilot": {
+          "runtimeId": "nft_minting_transaction_flow_60471c",
+          "sourceDocx": "standalone/deploy/staging/nft_minting_transaction_flow_60471c_Agent.ts.docx",
+          "markdown": "standalone/deploy/staging/nft_minting_transaction_flow_60471c.md",
+          "agentTs": "standalone/runtime-files/agents/nft_minting_transaction_flow_60471c_Agent.ts",
+          "generatedAt": "2025-09-23T21:22:32.564Z"
+        }
+      }
+    },
+    {
+      "runtimeId": "nft_minting_transaction_flow_825508",
+      "file": "nft_minting_transaction_flow_825508_Agent.ts",
+      "path": "./nft_minting_transaction_flow_825508_Agent.ts",
+      "exports": [
+        "run",
+        "buildPayload"
+      ],
+      "provenance": {
+        "stagingOrCopilot": {
+          "runtimeId": "nft_minting_transaction_flow_825508",
+          "sourceDocx": "standalone/deploy/staging/nft_minting_transaction_flow_825508_Agent.ts.docx",
+          "markdown": "standalone/deploy/staging/nft_minting_transaction_flow_825508.md",
+          "agentTs": "standalone/runtime-files/agents/nft_minting_transaction_flow_825508_Agent.ts",
+          "generatedAt": "2025-09-23T21:22:32.571Z"
+        }
+      }
+    },
+    {
+      "runtimeId": "AdvancedCodingAgent",
+      "file": "AdvancedCodingAgent_Agent.ts",
+      "path": "./AdvancedCodingAgent_Agent.ts",
+      "exports": [
+        "run",
+        "buildPayload"
+      ],
+      "provenance": {
+        "manual": {
+          "runtimeId": "AdvancedCodingAgent",
+          "description": "Advanced coding agent for multi-language programming assistance",
+          "agentTs": "standalone/runtime-files/agents/AdvancedCodingAgent_Agent.ts",
+          "generatedAt": "2025-10-08T22:00:00.000Z"
+        }
+      }
+    },
+    {
+      "runtimeId": "SolidityCompilingAgent",
+      "file": "SolidityCompilingAgent_Agent.ts",
+      "path": "./SolidityCompilingAgent_Agent.ts",
+      "exports": [
+        "run",
+        "buildPayload"
+      ],
+      "provenance": {
+        "manual": {
+          "runtimeId": "SolidityCompilingAgent",
+          "description": "Specialized Solidity compilation agent with optimization and analysis",
+          "agentTs": "standalone/runtime-files/agents/SolidityCompilingAgent_Agent.ts",
+          "generatedAt": "2025-10-08T22:00:00.000Z"
+        }
+      }
+    },
+    {
+      "runtimeId": "SolidityFixingAgent",
+      "file": "SolidityFixingAgent_Agent.ts",
+      "path": "./SolidityFixingAgent_Agent.ts",
+      "exports": [
+        "run",
+        "buildPayload"
+      ],
+      "provenance": {
+        "manual": {
+          "runtimeId": "SolidityFixingAgent",
+          "description": "Automated Solidity bug fixes and security improvements",
+          "agentTs": "standalone/runtime-files/agents/SolidityFixingAgent_Agent.ts",
+          "generatedAt": "2025-10-08T22:00:00.000Z"
+        }
+      }
+    }
+  ]
+}

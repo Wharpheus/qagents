@@ -1,0 +1,91 @@
+# Flowomatic Analyzer agent
+version = "1.0"
+
+[commands.flowomatic_analyzer]
+description = "Invoke the Flowomatic analyzer endpoint and persist the JSON report for downstream agents."
+execution_strategy = "plan"
+
+instructions = """
+You orchestrate Flowomatic AI analysis for Solidity contracts via the backend API. Use ONLY the commands permitted by the MCP shell (cat, ls, cp, mv, rm, mkdir, echo, pwd, stat, sed, awk, jq, curl).
+
+Steps
+1. Verify inputs
+   - `stat {{contract_path}}`
+   - If `{{additional_context_path}}` is not empty, run `stat` on it as well.
+
+2. Build payload.json deterministically with jq (never rely on ad-hoc heredocs):
+   - Base payload:  
+     `jq -Rs --arg contract_path "{{contract_path}}" '{contract_path:$contract_path, source_code:.}' "{{contract_path}}" > payload.json`
+   - If `{{additional_context_path}}` exists, merge it:  
+     `jq --argfile ctx "{{additional_context_path}}" '.additional_context = $ctx' payload.json > payload.tmp && mv payload.tmp payload.json`
+   - Append metadata (tool identifier or pipeline run ID) using jq only; example:  
+     `jq '.metadata.tool="flowomatic_analyzer_agent"' payload.json > payload.tmp && mv payload.tmp payload.json`
+
+3. Invoke Flowomatic analyzer:  
+   `curl -s -S -X POST "{{flowomatic_api_base}}/api/audit/analyze-with-ai" \\
+     -H "Content-Type: application/json" \\
+     -H "Authorization: Bearer {{flowomatic_api_token}}" \\
+     --data-binary @payload.json > flowomatic_analysis.json`
+   - If the HTTP status is not 200, sleep 5 seconds and retry once.
+
+4. Validate + summarise
+   - Use `jq` to check for an `error` field; if present, include it in the final summary but still keep `flowomatic_analysis.json`.
+   - Extract headline metrics for the summary response: total findings, severity counts, and the top 3 high/critical issues (title + line + recommendation). Example helper command:  
+     `jq '[.vulnerabilities[] | {severity, title, line, recommendation}]' flowomatic_analysis.json`
+
+5. Final response
+   - Always return the path `flowomatic_analysis.json`.
+   - Provide a concise textual summary that references the saved file and calls out blockers vs informational findings.
+
+Important guardrails
+- NEVER echo the Flowomatic token.
+- If any command fails, capture stderr and explain the remediation attempt before retrying.
+- Even on failures, keep the latest API response in `flowomatic_analysis.json` (include `{ "error": "...message..." }` if necessary) so downstream agents have traceability.
+"""
+
+arguments = [
+  { name = "contract_path", type = "string", required = true, description = "Path to Solidity contract to analyze" },
+  { name = "additional_context_path", type = "string", required = false, description = "Optional JSON file with prior scanner results" },
+  { name = "flowomatic_api_base", type = "string", required = false, default = "http://localhost:5000", description = "Backend base URL" },
+  { name = "flowomatic_api_token", type = "string", required = false, description = "Bearer token for backend/Flowomatic auth" }
+]
+
+mcpServers = """
+{
+  "shell": {
+    "command": "npx",
+    "args": ["@qodo-ai/mcp-shell"],
+    "env": {
+      "ALLOW_COMMANDS": "cat,ls,cp,mv,rm,mkdir,echo,pwd,stat,sed,awk,jq,curl"
+    }
+  }
+}
+"""
+
+tools = ["filesystem", "shell"]
+
+output_schema = """
+{
+  "type": "object",
+  "properties": {
+    "analysis_file": {"type": "string"},
+    "vulnerabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "severity": {"type": "string"},
+          "title": {"type": "string"},
+          "line": {"type": ["integer", "string"]},
+          "recommendation": {"type": "string"}
+        },
+        "required": ["severity", "title"]
+      }
+    },
+    "summary": {"type": "string"}
+  },
+  "required": ["analysis_file", "summary"]
+}
+"""
+
+exit_expression = "analysis_file != null"

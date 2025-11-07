@@ -1,0 +1,36 @@
+{
+  "Flask Route": {
+    "prefix": "qagents-route",
+    "body": [
+      "@app.route('/${1:endpoint}', methods=['${2:GET}'])",
+      "def ${3:function_name}():",
+      "    \"\"\"${4:Description}\"\"\"",
+      "    try:",
+      "        ${5:# Implementation}",
+      "        return jsonify({'status': 'success'}), 200",
+      "    except Exception as e:",
+      "        return jsonify({'error': str(e)}), 500"
+    ],
+    "description": "Create Flask route for QAgents backend"
+  },
+  "Agent Handler": {
+    "prefix": "qagents-handler",
+    "body": [
+      "class ${1:AgentName}Handler:",
+      "    \"\"\"${2:Handler description}\"\"\"",
+      "    ",
+      "    def __init__(self):",
+      "        self.logger = logging.getLogger(__name__)",
+      "    ",
+      "    def process(self, data: dict) -> dict:",
+      "        \"\"\"Process agent request\"\"\"",
+      "        try:",
+      "            ${3:# Implementation}",
+      "            return {'status': 'success', 'result': None}",
+      "        except Exception as e:",
+      "            self.logger.error(f'Error: {e}')",
+      "            return {'status': 'error', 'message': str(e)}"
+    ],
+    "description": "Create agent handler class"
+  }
+}

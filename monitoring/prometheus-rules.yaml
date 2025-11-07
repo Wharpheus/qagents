@@ -1,0 +1,47 @@
+groups:
+- name: flowomatic
+  rules:
+  - alert: FlowomaticBackendDown
+    expr: up{job="flowomatic-backend"} == 0
+    for: 5m
+    labels:
+      severity: critical
+    annotations:
+      summary: "Flowomatic backend is down"
+      description: "Flowomatic backend has been down for more than 5 minutes."
+
+  - alert: FlowomaticHighErrorRate
+    expr: rate(http_requests_total{job="flowomatic-backend", status=~"5.."}[5m]) / rate(http_requests_total{job="flowomatic-backend"}[5m]) > 0.05
+    for: 5m
+    labels:
+      severity: warning
+    annotations:
+      summary: "High error rate on Flowomatic backend"
+      description: "Error rate is {{ $value }}% which is above 5%."
+
+  - alert: FlowomaticHighLatency
+    expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket{job="flowomatic-backend"}[5m])) > 2
+    for: 5m
+    labels:
+      severity: warning
+    annotations:
+      summary: "High latency on Flowomatic backend"
+      description: "95th percentile latency is {{ $value }}s."
+
+  - alert: FlowomaticAgentExecutionFailed
+    expr: increase(agent_execution_failures_total[5m]) > 5
+    for: 2m
+    labels:
+      severity: warning
+    annotations:
+      summary: "Multiple agent execution failures"
+      description: "{{ $value }} agent executions failed in the last 5 minutes."
+
+  - alert: FlowomaticTokenBalanceLow
+    expr: flowomatic_token_balance < 100
+    for: 10m
+    labels:
+      severity: info
+    annotations:
+      summary: "Low Flowomatic token balance"
+      description: "Token balance is {{ $value }}, consider topping up."

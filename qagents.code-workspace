@@ -1,0 +1,409 @@
+{
+  "folders": [
+    {
+      "name": "🏠 Root",
+      "path": "."
+    },
+    {
+      "name": "🐍 Backend (Python/Flask)",
+      "path": "standalone/backend"
+    },
+    {
+      "name": "⚛️ Frontend (React/TypeScript)",
+      "path": "standalone/frontend"
+    },
+    {
+      "name": "⚙️ Runtime Files (TypeScript)",
+      "path": "standalone/runtime-files"
+    },
+    {
+      "name": "🤖 Agents",
+      "path": "agents"
+    },
+    {
+      "name": "☸️ Kubernetes",
+      "path": "k8s"
+    },
+    {
+      "name": "📊 Monitoring",
+      "path": "monitoring"
+    },
+    {
+      "name": "🔒 Security",
+      "path": "security"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/*.pyc": true,
+      "**/.pytest_cache": true,
+      "**/node_modules": true,
+      "**/.next": true,
+      "**/dist": true,
+      "**/.docx": true
+    },
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/dist": true,
+      "**/.venv": true,
+      "**/venv": true,
+      "**/__pycache__": true,
+      "**/release-*": true
+    },
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+    "python.linting.enabled": true,
+    "python.linting.pylintEnabled": true,
+    "python.linting.flake8Enabled": true,
+    "python.formatting.provider": "black",
+    "python.testing.pytestEnabled": true,
+    "python.testing.unittestEnabled": false,
+    "python.testing.nosetestsEnabled": false,
+    "[python]": {
+      "editor.formatOnSave": true,
+      "editor.codeActionsOnSave": {
+        "source.organizeImports": "explicit"
+      },
+      "editor.tabSize": 4
+    },
+    "[typescript]": {
+      "editor.formatOnSave": true,
+      "editor.defaultFormatter": "esbenp.prettier-vscode",
+      "editor.codeActionsOnSave": {
+        "source.organizeImports": "explicit"
+      },
+      "editor.tabSize": 2
+    },
+    "[typescriptreact]": {
+      "editor.formatOnSave": true,
+      "editor.defaultFormatter": "esbenp.prettier-vscode",
+      "editor.tabSize": 2
+    },
+    "[javascript]": {
+      "editor.formatOnSave": true,
+      "editor.defaultFormatter": "esbenp.prettier-vscode",
+      "editor.tabSize": 2
+    },
+    "[json]": {
+      "editor.formatOnSave": true,
+      "editor.defaultFormatter": "esbenp.prettier-vscode",
+      "editor.tabSize": 2
+    },
+    "[yaml]": {
+      "editor.formatOnSave": true,
+      "editor.tabSize": 2
+    },
+    "typescript.tsdk": "standalone/runtime-files/node_modules/typescript/lib",
+    "typescript.enablePromptUseWorkspaceTsdk": true,
+    "editor.rulers": [80, 120],
+    "editor.renderWhitespace": "boundary",
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+    "files.eol": "\n",
+    "git.ignoreLimitWarning": true,
+    "terminal.integrated.env.windows": {
+      "PYTHONPATH": "${workspaceFolder}\\standalone\\backend"
+    },
+    "terminal.integrated.env.linux": {
+      "PYTHONPATH": "${workspaceFolder}/standalone/backend"
+    },
+    "terminal.integrated.env.osx": {
+      "PYTHONPATH": "${workspaceFolder}/standalone/backend"
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "ms-python.vscode-pylance",
+      "ms-python.black-formatter",
+      "dbaeumer.vscode-eslint",
+      "esbenp.prettier-vscode",
+      "ms-vscode.vscode-typescript-next",
+      "bradlc.vscode-tailwindcss",
+      "prisma.prisma",
+      "redhat.vscode-yaml",
+      "ms-kubernetes-tools.vscode-kubernetes-tools",
+      "github.vscode-github-actions",
+      "eamodio.gitlens",
+      "gruntfuggly.todo-tree",
+      "streetsidesoftware.code-spell-checker",
+      "editorconfig.editorconfig"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "🐍 Python: Flask Backend",
+        "type": "python",
+        "request": "launch",
+        "module": "flask",
+        "env": {
+          "FLASK_APP": "app.py",
+          "FLASK_ENV": "development",
+          "FLASK_DEBUG": "1"
+        },
+        "args": ["run", "--host=0.0.0.0", "--port=5000"],
+        "jinja": true,
+        "cwd": "${workspaceFolder}/standalone/backend",
+        "console": "integratedTerminal"
+      },
+      {
+        "name": "⚙️ TypeScript: Runtime API",
+        "type": "node",
+        "request": "launch",
+        "name": "Launch Runtime API",
+        "skipFiles": ["<node_internals>/**"],
+        "program": "${workspaceFolder}/standalone/runtime-files/api/server.ts",
+        "runtimeArgs": ["--loader", "ts-node/esm"],
+        "cwd": "${workspaceFolder}/standalone/runtime-files",
+        "console": "integratedTerminal"
+      },
+      {
+        "name": "🧪 Python: Current Test File",
+        "type": "python",
+        "request": "launch",
+        "module": "pytest",
+        "args": ["${file}", "-v"],
+        "console": "integratedTerminal",
+        "cwd": "${workspaceFolder}"
+      },
+      {
+        "name": "🧪 TypeScript: Current Test File",
+        "type": "node",
+        "request": "launch",
+        "name": "Test Current File",
+        "skipFiles": ["<node_internals>/**"],
+        "program": "${workspaceFolder}/standalone/runtime-files/node_modules/.bin/tsx",
+        "args": ["${file}"],
+        "console": "integratedTerminal",
+        "cwd": "${workspaceFolder}/standalone/runtime-files"
+      }
+    ],
+    "compounds": [
+      {
+        "name": "🚀 Full Stack (Backend + Runtime)",
+        "configurations": [
+          "🐍 Python: Flask Backend",
+          "⚙️ TypeScript: Runtime API"
+        ],
+        "stopAll": true
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "📦 Install: Backend Dependencies",
+        "type": "shell",
+        "command": "pip",
+        "args": ["install", "-r", "requirements.txt"],
+        "options": {
+          "cwd": "${workspaceFolder}/standalone/backend"
+        },
+        "problemMatcher": [],
+        "group": "build"
+      },
+      {
+        "label": "📦 Install: Frontend Dependencies",
+        "type": "shell",
+        "command": "npm",
+        "args": ["install"],
+        "options": {
+          "cwd": "${workspaceFolder}/standalone/frontend"
+        },
+        "problemMatcher": [],
+        "group": "build"
+      },
+      {
+        "label": "📦 Install: Runtime Dependencies",
+        "type": "shell",
+        "command": "npm",
+        "args": ["install"],
+        "options": {
+          "cwd": "${workspaceFolder}/standalone/runtime-files"
+        },
+        "problemMatcher": [],
+        "group": "build"
+      },
+      {
+        "label": "📦 Install: All Dependencies",
+        "dependsOn": [
+          "📦 Install: Backend Dependencies",
+          "📦 Install: Frontend Dependencies",
+          "📦 Install: Runtime Dependencies"
+        ],
+        "problemMatcher": [],
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        }
+      },
+      {
+        "label": "🏗️ Build: Frontend",
+        "type": "shell",
+        "command": "npm",
+        "args": ["run", "build"],
+        "options": {
+          "cwd": "${workspaceFolder}/standalone/frontend"
+        },
+        "problemMatcher": ["$tsc"],
+        "group": "build"
+      },
+      {
+        "label": "🏗️ Build: Runtime",
+        "type": "shell",
+        "command": "npm",
+        "args": ["run", "build"],
+        "options": {
+          "cwd": "${workspaceFolder}/standalone/runtime-files"
+        },
+        "problemMatcher": ["$tsc"],
+        "group": "build"
+      },
+      {
+        "label": "🏗️ Build: All",
+        "dependsOn": ["🏗️ Build: Frontend", "🏗️ Build: Runtime"],
+        "problemMatcher": [],
+        "group": "build"
+      },
+      {
+        "label": "🧪 Test: Backend",
+        "type": "shell",
+        "command": "pytest",
+        "args": ["-v"],
+        "options": {
+          "cwd": "${workspaceFolder}/standalone/backend"
+        },
+        "problemMatcher": [],
+        "group": "test"
+      },
+      {
+        "label": "🧪 Test: Runtime",
+        "type": "shell",
+        "command": "npm",
+        "args": ["test"],
+        "options": {
+          "cwd": "${workspaceFolder}/standalone/runtime-files"
+        },
+        "problemMatcher": [],
+        "group": "test"
+      },
+      {
+        "label": "🧪 Test: All",
+        "dependsOn": ["🧪 Test: Backend", "🧪 Test: Runtime"],
+        "problemMatcher": [],
+        "group": {
+          "kind": "test",
+          "isDefault": true
+        }
+      },
+      {
+        "label": "🚀 Start: Backend",
+        "type": "shell",
+        "command": "python",
+        "args": ["app.py"],
+        "options": {
+          "cwd": "${workspaceFolder}/standalone/backend",
+          "env": {
+            "FLASK_ENV": "development",
+            "FLASK_DEBUG": "1"
+          }
+        },
+        "problemMatcher": [],
+        "isBackground": true,
+        "group": "none"
+      },
+      {
+        "label": "🚀 Start: Runtime API",
+        "type": "shell",
+        "command": "npm",
+        "args": ["run", "api:start"],
+        "options": {
+          "cwd": "${workspaceFolder}/standalone/runtime-files"
+        },
+        "problemMatcher": [],
+        "isBackground": true,
+        "group": "none"
+      },
+      {
+        "label": "🔍 Lint: Python",
+        "type": "shell",
+        "command": "pylint",
+        "args": ["**/*.py"],
+        "options": {
+          "cwd": "${workspaceFolder}/standalone/backend"
+        },
+        "problemMatcher": [],
+        "group": "none"
+      },
+      {
+        "label": "🔍 Lint: TypeScript",
+        "type": "shell",
+        "command": "npm",
+        "args": ["run", "build"],
+        "options": {
+          "cwd": "${workspaceFolder}/standalone/runtime-files"
+        },
+        "problemMatcher": ["$tsc"],
+        "group": "none"
+      },
+      {
+        "label": "🗄️ Prisma: Generate",
+        "type": "shell",
+        "command": "npm",
+        "args": ["run", "prisma:generate"],
+        "options": {
+          "cwd": "${workspaceFolder}/standalone/runtime-files"
+        },
+        "problemMatcher": [],
+        "group": "none"
+      },
+      {
+        "label": "🗄️ Prisma: Migrate",
+        "type": "shell",
+        "command": "npm",
+        "args": ["run", "prisma:migrate"],
+        "options": {
+          "cwd": "${workspaceFolder}/standalone/runtime-files"
+        },
+        "problemMatcher": [],
+        "group": "none"
+      },
+      {
+        "label": "🐳 Docker: Build All",
+        "type": "shell",
+        "command": "docker-compose",
+        "args": ["build"],
+        "options": {
+          "cwd": "${workspaceFolder}/standalone"
+        },
+        "problemMatcher": [],
+        "group": "build"
+      },
+      {
+        "label": "🐳 Docker: Start All",
+        "type": "shell",
+        "command": "docker-compose",
+        "args": ["up", "-d"],
+        "options": {
+          "cwd": "${workspaceFolder}/standalone"
+        },
+        "problemMatcher": [],
+        "group": "none"
+      },
+      {
+        "label": "🐳 Docker: Stop All",
+        "type": "shell",
+        "command": "docker-compose",
+        "args": ["down"],
+        "options": {
+          "cwd": "${workspaceFolder}/standalone"
+        },
+        "problemMatcher": [],
+        "group": "none"
+      }
+    ]
+  }
+}

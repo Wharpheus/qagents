@@ -1,0 +1,238 @@
+openapi: 3.1.0
+info:
+  title: Mint API
+  version: "1.0.0"
+  description: |
+    Mint tokens with runtime collateral via TokenContract.mintWithRuntime.
+    Returns txHash and deterministically computed runtimeHash on success.
+jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
+servers:
+  - url: http://localhost:3000
+    description: Local development
+tags:
+  - name: Mint
+    description: Token minting endpoints
+paths:
+  /mint:
+    post:
+      tags: [Mint]
+      summary: Mint tokens with runtime collateral
+      description: |
+        - Auth via Bearer token or x-agent-key header.
+        - Validates payload and invokes on-chain mintWithRuntime.
+        - Persists txHash/runtimeHash/collateral to the ledger/DB.
+      security:
+        # Either Bearer OR x-agent-key (OR semantics via multiple requirement objects)
+        - bearerAuth: []
+        - agentKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MintRequest"
+            examples:
+              valid:
+                summary: Valid mint
+                value:
+                  agentKey: "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  to: "0x1111111111111111111111111111111111111111"
+                  amount: "1000000000000000000"
+                  collateral:
+                    runtimeId: "runtime-123"
+                    agentId: "agent-42"
+                    entropyScore: 987
+                    lineageURI: "ipfs://bafybeigdyrn..."
+                    forensicClean: true
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MintSuccessResponse"
+              examples:
+                created:
+                  value:
+                    txHash: "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                    runtimeHash: "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                badBody:
+                  value:
+                    error:
+                      code: "VALIDATION_ERROR"
+                      message: "Invalid request body"
+                      details:
+                        - "to: to must be an EVM address"
+        "401":
+          description: Missing or invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                noAuth:
+                  value:
+                    error:
+                      code: "UNAUTHORIZED"
+                      message: "Missing or invalid credentials"
+        "403":
+          description: Forbidden (e.g., NotMinter, AgentNotCoinBacked)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                notMinter:
+                  value:
+                    error:
+                      code: "NOT_MINTER"
+                      message: "Caller is not an authorized minter"
+                agentNotCoinBacked:
+                  value:
+                    error:
+                      code: "AGENT_NOT_COIN_BACKED"
+                      message: "Agent is not coin-backed"
+        "422":
+          description: Contract reverted (BadParams, AllowanceLow, InsufficientBalance, etc.)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                badParams:
+                  value:
+                    error:
+                      code: "BAD_PARAMS"
+                      message: "Invalid mint parameters"
+                contractRevert:
+                  value:
+                    error:
+                      code: "CONTRACT_REVERT"
+                      message: "Execution reverted"
+        "500":
+          description: Unexpected server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: "Send as: Authorization: Bearer <token>"
+    agentKey:
+      type: apiKey
+      in: header
+      name: x-agent-key
+      description: "0x-prefixed 32-byte hex agent key"
+
+  schemas:
+    # Reusable string formats/patterns
+    Hex32:
+      type: string
+      pattern: "^0x[0-9a-fA-F]{64}$"
+      examples:
+        - "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    Address:
+      type: string
+      pattern: "^0x[0-9a-fA-F]{40}$"
+      examples:
+        - "0x1111111111111111111111111111111111111111"
+    Hash32:
+      type: string
+      pattern: "^0x[0-9a-fA-F]{64}$"
+      examples:
+        - "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+
+    RuntimeCollateral:
+      type: object
+      additionalProperties: false
+      required: [runtimeId, agentId, entropyScore, lineageURI, forensicClean]
+      properties:
+        runtimeId:
+          type: string
+          minLength: 1
+          examples: ["runtime-123"]
+        agentId:
+          type: string
+          minLength: 1
+          examples: ["agent-42"]
+        entropyScore:
+          type: integer
+          minimum: 0
+          examples: [987]
+        lineageURI:
+          type: string
+          minLength: 1
+          description: "URI to lineage bundle (ipfs/http)"
+          examples: ["ipfs://bafybeigdyrn..."]
+        forensicClean:
+          type: boolean
+          examples: [true]
+
+    MintRequest:
+      type: object
+      additionalProperties: false
+      required: [agentKey, to, amount, collateral]
+      properties:
+        agentKey:
+          $ref: "#/components/schemas/Hex32"
+          description: "Bytes32 agent key of coin-backed agent"
+        to:
+          $ref: "#/components/schemas/Address"
+          description: "Recipient EVM address"
+        amount:
+          description: "Mint amount in wei"
+          oneOf:
+            - type: integer
+              minimum: 1
+              examples: [1000000000000000000]
+            - type: string
+              pattern: "^[0-9]+$"
+              examples: ["1000000000000000000"]
+        collateral:
+          $ref: "#/components/schemas/RuntimeCollateral"
+
+    MintSuccessResponse:
+      type: object
+      additionalProperties: false
+      required: [txHash, runtimeHash]
+      properties:
+        txHash:
+          $ref: "#/components/schemas/Hash32"
+        runtimeHash:
+          $ref: "#/components/schemas/Hash32"
+
+    ErrorObject:
+      type: object
+      additionalProperties: false
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          examples: ["VALIDATION_ERROR", "UNAUTHORIZED", "NOT_MINTER", "AGENT_NOT_COIN_BACKED", "BAD_PARAMS", "CONTRACT_REVERT"]
+        message:
+          type: string
+          examples: ["Invalid request body", "Missing or invalid credentials", "Caller is not an authorized minter"]
+        details:
+          description: "Optional list of validation or diagnostic details"
+          type: array
+          items:
+            type: string
+
+    ErrorResponse:
+      type: object
+      additionalProperties: false
+      required: [error]
+      properties:
+        error:
+          $ref: "#/components/schemas/ErrorObject"

@@ -1,0 +1,156 @@
+{
+  "name": "qagents-helper",
+  "displayName": "QAgents Helper",
+  "description": "VS Code extension for QAgents project development - provides commands, snippets, and utilities",
+  "version": "1.0.0",
+  "publisher": "qagents",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/qagents.git"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Snippets",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "workspaceContains:**/agent.toml",
+    "workspaceContains:**/agent.yaml"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "qagents.validateAgent",
+        "title": "QAgents: Validate Agent Configuration"
+      },
+      {
+        "command": "qagents.createAgent",
+        "title": "QAgents: Create New Agent"
+      },
+      {
+        "command": "qagents.runBackend",
+        "title": "QAgents: Start Backend Server"
+      },
+      {
+        "command": "qagents.runFrontend",
+        "title": "QAgents: Start Frontend Server"
+      },
+      {
+        "command": "qagents.runTests",
+        "title": "QAgents: Run All Tests"
+      },
+      {
+        "command": "qagents.deployStaging",
+        "title": "QAgents: Deploy to Staging"
+      },
+      {
+        "command": "qagents.deployProduction",
+        "title": "QAgents: Deploy to Production"
+      },
+      {
+        "command": "qagents.enrichAgents",
+        "title": "QAgents: Enrich Agent Registry"
+      },
+      {
+        "command": "qagents.generateFromMindmap",
+        "title": "QAgents: Generate Agents from Mindmap"
+      },
+      {
+        "command": "qagents.viewLogs",
+        "title": "QAgents: View Recent Logs"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "toml",
+        "path": "./snippets/agent-toml.json"
+      },
+      {
+        "language": "yaml",
+        "path": "./snippets/agent-yaml.json"
+      },
+      {
+        "language": "python",
+        "path": "./snippets/python.json"
+      },
+      {
+        "language": "typescript",
+        "path": "./snippets/typescript.json"
+      }
+    ],
+    "configuration": {
+      "title": "QAgents",
+      "properties": {
+        "qagents.backendPort": {
+          "type": "number",
+          "default": 5000,
+          "description": "Port for the Flask backend server"
+        },
+        "qagents.frontendPort": {
+          "type": "number",
+          "default": 3000,
+          "description": "Port for the React frontend server"
+        },
+        "qagents.autoValidateAgents": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically validate agent configurations on save"
+        },
+        "qagents.showDeploymentNotifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show notifications for deployment status"
+        }
+      }
+    },
+    "menus": {
+      "explorer/context": [
+        {
+          "when": "resourceFilename =~ /agent\\.(toml|yaml)$/",
+          "command": "qagents.validateAgent",
+          "group": "qagents@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "qagents.validateAgent",
+          "when": "resourceFilename =~ /agent\\.(toml|yaml)$/"
+        }
+      ]
+    },
+    "taskDefinitions": [
+      {
+        "type": "qagents",
+        "required": ["task"],
+        "properties": {
+          "task": {
+            "type": "string",
+            "description": "The QAgents task to execute"
+          }
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "@vscode/vsce": "^2.22.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "toml": "^3.0.0",
+    "yaml": "^2.3.4"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "copilot-agent-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "plugin.js",
+  "exports": {
+    ".": {
+      "import": "./plugin.js"
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "axios": "^1.7.2",
+    "dotenv": "^16.4.5",
+    "ethers": "^6.15.0"
+  },
+  "devDependencies": {
+    "mocha": "^10.4.0",
+    "sinon": "^17.0.1"
+  },
+  "scripts": {
+    "test": "mocha \"**/*.test.js\""
+  }
+}

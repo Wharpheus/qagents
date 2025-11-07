@@ -12,6 +12,8 @@ const globalTerminalManager = new StandaloneTerminalManager()
 // Extend the existing window object from stubs rather than overwriting it
 vscode.window = {
 	...vscode.window, // Keep existing properties from stubs
+	terminals: Array.isArray(vscode.window?.terminals) ? vscode.window.terminals : [],
+	activeTerminal: vscode.window?.activeTerminal || undefined,
 	showInformationMessage: (...args) => {
 		console.log("Stubbed showInformationMessage:", ...args)
 		return Promise.resolve(undefined)

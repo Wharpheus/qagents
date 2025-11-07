@@ -212,7 +212,188 @@ export class FlowomaticCoinsProcessor {
     });
   }
 
+  // Enhanced token gating for agent operations
+  static TOKEN_THRESHOLDS = {
+    REVIEW: 0,      // Free
+    OPTIMIZE: 5,    // Code optimization
+    DEBUG: 10,      // Debugging assistance
+    GENERATE: 15,   // Code generation
+    REFACTOR: 20,   // Refactoring
+    ANALYZE: 25     // Comprehensive analysis
+  };
+
+  static async checkTokenBalance(userId) {
+    const token = process.env.FLOWOMATIC_API_KEY;
+    const url = process.env.FLOWOMATIC_API_URL;
+
+    if (!userId) {
+      throw new FlowomaticError({
+        type: 'FlowomaticBalanceCheckError',
+        message: 'userId is required for balance check',
+        context: { userId },
+        troubleshooting: 'Provide a valid userId.'
+      });
+    }
+
+    try {
+      const res = await withRetry(() =>
+        axios.get(`${url}/balance/${userId}`, {
+          headers: { 'access-token': token },
+          timeout: 5000
+        })
+      );
+
+      const balance = res.data?.balance || 0;
+      this.logEvent('checkTokenBalance:success', { userId, balance });
+      return { success: true, balance };
+    } catch (err) {
+      const errorData = err.response?.data || err.message;
+      this.logEvent('checkTokenBalance:error', { userId, error: errorData });
+      return { success: false, balance: 0, error: errorData };
+    }
+  }
+
+  static async validateAgentAccess(userId, operation) {
+    const threshold = this.TOKEN_THRESHOLDS[operation.toUpperCase()] || 0;
+
+    if (threshold === 0) {
+      // Free operation
+      return { hasAccess: true, requiredTokens: 0, currentBalance: 0 };
+    }
+
+    const balanceResult = await this.checkTokenBalance(userId);
+    if (!balanceResult.success) {
+      return {
+        hasAccess: false,
+        requiredTokens: threshold,
+        currentBalance: 0,
+        error: 'Unable to check token balance'
+      };
+    }
+
+    const hasAccess = balanceResult.balance >= threshold;
+    return {
+      hasAccess,
+      requiredTokens: threshold,
+      currentBalance: balanceResult.balance,
+      shortfall: hasAccess ? 0 : threshold - balanceResult.balance
+    };
+  }
+
+  static async deductTokensForOperation(userId, operation) {
+    const accessCheck = await this.validateAgentAccess(userId, operation);
+
+    if (!accessCheck.hasAccess) {
+      throw new FlowomaticError({
+        type: 'FlowomaticInsufficientTokens',
+        message: `Insufficient tokens for operation "${operation}". Required: ${accessCheck.requiredTokens}, Current: ${accessCheck.currentBalance}`,
+        context: { userId, operation, ...accessCheck },
+        troubleshooting: 'Acquire more Flowomatic tokens or choose a free operation.'
+      });
+    }
+
+    if (accessCheck.requiredTokens === 0) {
+      // Free operation, no deduction needed
+      return { success: true, tokensDeducted: 0 };
+    }
+
+    // Deduct tokens (assuming the API supports this, or implement via issuance of negative amount)
+    try {
+      const deductResult = await this.issueCoins(userId, -accessCheck.requiredTokens, {
+        operation,
+        type: 'agent_operation_deduction',
+        timestamp: new Date().toISOString()
+      });
+
+      if (deductResult.success) {
+        this.logEvent('deductTokensForOperation:success', {
+          userId,
+          operation,
+          tokensDeducted: accessCheck.requiredTokens
+        });
+        return { success: true, tokensDeducted: accessCheck.requiredTokens };
+      } else {
+        throw new FlowomaticError({
+          type: 'FlowomaticTokenDeductionError',
+          message: 'Failed to deduct tokens for operation',
+          context: { userId, operation, deductResult },
+          troubleshooting: 'Check token balance and try again.'
+        });
+      }
+    } catch (err) {
+      errorLog.push(err);
+      throw err;
+    }
+  }
+
+  // Agent specific integration
+  static async processSmartContractAgentRequest(userId, operation, options = {}) {
+    try {
+      // Validate access and deduct tokens if needed
+      const tokenResult = await this.deductTokensForOperation(userId, operation);
+
+      // Log the agent operation for analytics
+      analyticsLog.push({
+        event: 'coding_agent_operation',
+        userId,
+        operation,
+        tokensDeducted: tokenResult.tokensDeducted,
+        timestamp: new Date().toISOString(),
+        options
+      });
+
+      return {
+        success: true,
+        operation,
+        tokensDeducted: tokenResult.tokensDeducted,
+        canProceed: true
+      };
+    } catch (err) {
+      analyticsLog.push({
+        event: 'coding_agent_operation_failed',
+        userId,
+        operation,
+        error: err.message,
+        timestamp: new Date().toISOString()
+      });
+
+      return {
+        success: false,
+        operation,
+        error: err.message,
+        canProceed: false
+      };
+    }
+  }
+
   static getErrorLog() { return errorLog; }
   static getAnalyticsLog() { return analyticsLog; }
   static getIssuanceLog() { return issuanceLog; }
+
+  // Additional methods for VS Code integration
+  static async getTokenBalance(userId) {
+    const result = await this.checkTokenBalance(userId);
+    return result.success ? result.balance : 0;
+  }
+
+  static async getTokenUsageHistory(userId) {
+    // Extract usage history from analytics log for this user
+    const userTransactions = analyticsLog
+      .filter(entry => entry.userId === userId && entry.event === 'coding_agent_operation')
+      .map(entry => ({
+        timestamp: entry.timestamp,
+        operation: entry.operation,
+        amount: entry.tokensDeducted || 0
+      }))
+      .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+    const totalSpent = userTransactions.reduce((sum, tx) => sum + tx.amount, 0);
+    const currentBalance = await this.getTokenBalance(userId);
+
+    return {
+      balance: currentBalance,
+      totalSpent,
+      transactions: userTransactions
+    };
+  }
 }

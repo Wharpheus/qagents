@@ -1,5 +1,47 @@
 {
   "generated_at": "2025-08-29T22:25:43.930Z",
+  "solidity_metrics": {
+    "compilation_stats": {
+      "total_compilations": 0,
+      "successful_compilations": 0,
+      "failed_compilations": 0,
+      "success_rate": 0.0,
+      "average_compilation_time_ms": 0,
+      "last_compilation_timestamp": null
+    },
+    "audit_stats": {
+      "total_audits": 0,
+      "high_severity_findings": 0,
+      "medium_severity_findings": 0,
+      "low_severity_findings": 0,
+      "average_audit_score": 0.0,
+      "last_audit_timestamp": null
+    },
+    "deployment_stats": {
+      "total_deployments": 0,
+      "successful_deployments": 0,
+      "failed_deployments": 0,
+      "deployment_success_rate": 0.0,
+      "last_deployment_timestamp": null
+    },
+    "token_usage": {
+      "total_tokens_spent": 0,
+      "tokens_spent_on_audits": 0,
+      "tokens_spent_on_deployments": 0,
+      "average_tokens_per_operation": 0.0,
+      "most_recent_transaction": null
+    },
+    "error_patterns": {
+      "common_compilation_errors": [],
+      "frequent_security_issues": [],
+      "deployment_failures": []
+    },
+    "performance_trends": {
+      "compilation_times_over_time": [],
+      "audit_scores_over_time": [],
+      "token_usage_over_time": []
+    }
+  },
   "agents": [
     {
       "file": "agent_scaffolding_blueprint_3856f6_Agent.ts",
@@ -648,6 +690,38 @@
         "runtime": null,
         "mindmap": null,
         "forensic_status": null
+      }
+    },
+    {
+      "file": "SmartContractAgent_Agent.ts",
+      "runtime_id": "SmartContractAgent",
+      "title": "Advanced Solidity Troubleshooting Agent",
+      "timestamp": "2025-08-29T22:25:43.930Z",
+      "source": "SmartContractAgent_Agent.ts",
+      "branch_count": 5,
+      "concepts": [
+        "solidity",
+        "smart contracts",
+        "security audit",
+        "compilation",
+        "deployment",
+        "gas optimization",
+        "token gating"
+      ],
+      "entropy_score": 0.892,
+      "signal_grade": "High",
+      "agent_role": "solidity_agent",
+      "payload_logic": {
+        "keys": [
+          "contractCode",
+          "operation",
+          "userId"
+        ]
+      },
+      "lineage": {
+        "runtime": "standalone/runtime-files/agents/SmartContractAgent_Agent.ts",
+        "mindmap": "solidity_troubleshooting_mindmap",
+        "forensic_status": "enhanced"
       }
     }
   ]

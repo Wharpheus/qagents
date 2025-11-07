@@ -1,13 +1,103 @@
-// Minimal enrichment runner
-// Usage: node enrich-now.js "C:/path/to/target/folder"
+// Advanced Agent Enrichment Runner with Solidity Expertise
+// Usage: node enrich-now.mjs "C:/path/to/target/folder" [--solidity] [--qodo-integration]
 
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 
 const targetDir = process.argv[2] || '.';
-const exts = ['.ts', '.js', '.py', '.json', '.yml', '.yaml'];
+const args = process.argv.slice(3);
+const enableSolidityEnrichment = args.includes('--solidity');
+const enableQodoIntegration = args.includes('--qodo-integration');
+
+const exts = ['.ts', '.js', '.py', '.json', '.yml', '.yaml', '.sol'];
 const enrichedDir = path.join(targetDir, '_enriched');
+
+// Solidity expertise knowledge base
+const SOLIDITY_EXPERTISE = {
+  patterns: {
+    reentrancyGuard: `
+    // Reentrancy Guard Pattern
+    modifier nonReentrant() {
+        require(!_locked, "ReentrancyGuard: reentrant call");
+        _locked = true;
+        _;
+        _locked = false;
+    }`,
+
+    accessControl: `
+    // Access Control Pattern
+    modifier onlyOwner() {
+        require(msg.sender == owner, "AccessControl: caller is not the owner");
+        _;
+    }`,
+
+    safeMath: `
+    // Safe Math Library (Solidity 0.8+ has built-in overflow checks)
+    library SafeMath {
+        function add(uint256 a, uint256 b) internal pure returns (uint256) {
+            uint256 c = a + b;
+            require(c >= a, "SafeMath: addition overflow");
+            return c;
+        }
+    }`,
+
+    erc20Interface: `
+    // ERC20 Interface
+    interface IERC20 {
+        function totalSupply() external view returns (uint256);
+        function balanceOf(address account) external view returns (uint256);
+        function transfer(address recipient, uint256 amount) external returns (bool);
+        function allowance(address owner, address spender) external view returns (uint256);
+        function approve(address spender, uint256 amount) external returns (bool);
+        function transferFrom(address sender, address recipient, uint256 amount) external returns (bool);
+        event Transfer(address indexed from, address indexed to, uint256 value);
+        event Approval(address indexed owner, address indexed spender, uint256 value);
+    }`
+  },
+
+  bestPractices: [
+    'Use Solidity 0.8+ for built-in overflow protection',
+    'Implement proper access controls with modifiers',
+    'Use events to log important state changes',
+    'Avoid floating pragma versions in production',
+    'Use require() with descriptive error messages',
+    'Consider gas optimization techniques',
+    'Implement comprehensive testing with edge cases',
+    'Use NatSpec documentation for functions and contracts'
+  ],
+
+  securityChecks: [
+    'Check for reentrancy vulnerabilities',
+    'Validate input parameters',
+    'Use safe math operations',
+    'Implement proper access controls',
+    'Avoid delegatecall to untrusted contracts',
+    'Use pull over push for external transfers',
+    'Implement circuit breakers for critical functions'
+  ]
+};
+
+// Qodo project integration patterns
+const QODO_INTEGRATION = {
+  agentCapabilities: [
+    'Advanced code generation with context awareness',
+    'Multi-language support (Solidity, JavaScript, Python, etc.)',
+    'Real-time collaboration and pair programming',
+    'Intelligent code review and suggestions',
+    'Automated testing and deployment pipelines',
+    'Security analysis and vulnerability detection',
+    'Performance optimization recommendations',
+    'Documentation generation and maintenance'
+  ],
+
+  integrationPoints: {
+    mindmapProcessor: 'Enhanced concept relationship mapping',
+    flowomaticProcessor: 'Token-gated premium features',
+    smartContractAgent: 'Advanced Solidity troubleshooting',
+    dashboardIntegration: 'Real-time metrics and monitoring'
+  }
+};
 
 fs.mkdirSync(enrichedDir, { recursive: true });
 
@@ -31,6 +121,130 @@ function cleanContent(content) {
     .replace(/^\s*function\s+\w+\s*\(\)\s*\{\s*\}$/gm, '');
 }
 
+function enrichSolidityContent(content, filePath) {
+  let enriched = content;
+
+  // Add Solidity expertise patterns if missing
+  if (enableSolidityEnrichment && path.extname(filePath) === '.sol') {
+    // Add reentrancy guard if contract has payable functions but no guard
+    if (content.includes('payable') && !content.includes('nonReentrant')) {
+      enriched = addReentrancyGuard(enriched);
+    }
+
+    // Add access control if contract has owner-related logic but no modifier
+    if (content.includes('owner') && !content.includes('onlyOwner')) {
+      enriched = addAccessControl(enriched);
+    }
+
+    // Add security comments and best practices
+    enriched = addSecurityComments(enriched);
+
+    // Add NatSpec documentation if missing
+    enriched = addNatSpecDocumentation(enriched);
+  }
+
+  // Add Qodo integration capabilities
+  if (enableQodoIntegration) {
+    enriched = addQodoCapabilities(enriched, filePath);
+  }
+
+  return enriched;
+}
+
+function addReentrancyGuard(content) {
+  // Insert reentrancy guard pattern before contract
+  const contractMatch = content.match(/contract\s+\w+\s*\{/);
+  if (contractMatch) {
+    const insertPoint = contractMatch.index;
+    const beforeContract = content.substring(0, insertPoint);
+    const afterContract = content.substring(insertPoint);
+
+    return beforeContract + SOLIDITY_EXPERTISE.patterns.reentrancyGuard + '\n\n' + afterContract;
+  }
+  return content;
+}
+
+function addAccessControl(content) {
+  // Insert access control pattern
+  const contractMatch = content.match(/contract\s+\w+\s*\{/);
+  if (contractMatch) {
+    const insertPoint = contractMatch.index;
+    const beforeContract = content.substring(0, insertPoint);
+    const afterContract = content.substring(insertPoint);
+
+    return beforeContract + SOLIDITY_EXPERTISE.patterns.accessControl + '\n\n' + afterContract;
+  }
+  return content;
+}
+
+function addSecurityComments(content) {
+  let enriched = content;
+
+  // Add security checklist as comments
+  const securityHeader = `
+// ===== SOLIDITY SECURITY CHECKLIST =====
+// ${SOLIDITY_EXPERTISE.securityChecks.map(check => `// - ${check}`).join('\n// ')}
+// ======================================
+`;
+
+  // Insert at the top of the file
+  enriched = securityHeader + '\n' + enriched;
+
+  return enriched;
+}
+
+function addNatSpecDocumentation(content) {
+  let enriched = content;
+
+  // Add NatSpec for functions missing documentation
+  const functionRegex = /function\s+(\w+)\s*\([^)]*\)\s*(\w*)\s*(\w*)\s*\{/g;
+  let match;
+
+  while ((match = functionRegex.exec(content)) !== null) {
+    const [fullMatch, funcName] = match;
+    const beforeFunction = enriched.substring(0, match.index);
+    const afterFunction = enriched.substring(match.index);
+
+    // Check if NatSpec already exists
+    const linesBefore = beforeFunction.split('\n').slice(-3);
+    const hasNatSpec = linesBefore.some(line => line.trim().startsWith('///') || line.trim().startsWith('/**'));
+
+    if (!hasNatSpec) {
+      const natSpec = `
+    /**
+     * @notice ${funcName} function
+     * @dev Implementation for ${funcName}
+     */`;
+
+      enriched = beforeFunction + natSpec + afterFunction;
+    }
+  }
+
+  return enriched;
+}
+
+function addQodoCapabilities(content, filePath) {
+  let enriched = content;
+
+  // Add Qodo integration header
+  const qodoHeader = `
+// ===== QODO AI AGENT ENHANCED =====
+// File: ${path.basename(filePath)}
+// Capabilities: ${QODO_INTEGRATION.agentCapabilities.slice(0, 3).join(', ')}
+// Integration: ${Object.values(QODO_INTEGRATION.integrationPoints).join(', ')}
+// =================================
+`;
+
+  enriched = qodoHeader + '\n' + enriched;
+
+  // Add intelligent code generation markers for Qodo
+  if (content.includes('TODO') || content.includes('FIXME')) {
+    enriched = enriched.replace(/(TODO|FIXME)/g, '// $1: Enhanced by Qodo AI Agent');
+  }
+
+  return enriched;
+}
+
 function processDir(dir) {
   for (const entry of fs.readdirSync(dir)) {
     const fullPath = path.join(dir, entry);
@@ -44,11 +258,14 @@ function processDir(dir) {
       console.log(`[enrich] ${relPath} (${hash.slice(0, 8)})`);
 
       const original = fs.readFileSync(fullPath, 'utf8');
-      const cleaned = cleanContent(original);
+      let processed = cleanContent(original);
+
+      // Apply enrichment
+      processed = enrichSolidityContent(processed, fullPath);
 
       const outPath = path.join(enrichedDir, relPath);
       fs.mkdirSync(path.dirname(outPath), { recursive: true });
-      fs.writeFileSync(outPath, cleaned, 'utf8');
+      fs.writeFileSync(outPath, processed, 'utf8');
     }
   }
 }

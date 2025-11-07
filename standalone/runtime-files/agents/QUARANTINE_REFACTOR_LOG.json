@@ -1,0 +1,134 @@
+[
+  {
+    "runtimeId": "mindmap_intent_parsing_enhancement_2eb6ad_Agent.test",
+    "sourceDocx": "standalone/runtime-files/quarantine/mindmap_intent_parsing_enhancement_2eb6ad_Agent.test.ts.docx",
+    "markdown": "standalone/runtime-files/quarantine/mindmap_intent_parsing_enhancement_2eb6ad_Agent.test.md",
+    "agentTs": "standalone/runtime-files/agents/mindmap_intent_parsing_enhancement_2eb6ad_Agent.test_Agent.ts",
+    "metrics": {
+      "entropy": 0.596,
+      "branches": 6
+    },
+    "manifestFlagged": false,
+    "generatedAt": "2025-09-23T21:26:46.043Z"
+  },
+  {
+    "runtimeId": "mindmap_intent_parsing_enhancement_2eb6ad_Agent.test",
+    "sourceDocx": "standalone/runtime-files/quarantine/mindmap_intent_parsing_enhancement_2eb6ad_Agent.test.ts.docx",
+    "markdown": "standalone/runtime-files/quarantine/mindmap_intent_parsing_enhancement_2eb6ad_Agent.test.md",
+    "agentTs": "standalone/runtime-files/agents/mindmap_intent_parsing_enhancement_2eb6ad_Agent.test_Agent.ts",
+    "metrics": {
+      "entropy": 0.596,
+      "branches": 6
+    },
+    "manifestFlagged": false,
+    "generatedAt": "2025-09-23T21:25:13.522Z"
+  },
+  {
+    "runtimeId": "mindmap_intent_parsing_enhancement_2eb6ad_Agent.test.ts",
+    "sourceDocx": "standalone/runtime-files/quarantine/mindmap_intent_parsing_enhancement_2eb6ad_Agent.test.ts.docx",
+    "markdown": "standalone/runtime-files/quarantine/mindmap_intent_parsing_enhancement_2eb6ad_Agent.test.ts.md",
+    "agentTs": "standalone/runtime-files/agents/mindmap_intent_parsing_enhancement_2eb6ad_Agent.test.ts_Agent.ts",
+    "metrics": {
+      "entropy": 0.596,
+      "branches": 6
+    },
+    "manifestFlagged": false,
+    "generatedAt": "2025-09-23T21:23:47.933Z"
+  },
+  {
+    "runtimeId": "elite_runtime_coding_agent_A1.ts",
+    "sourceDocx": "standalone/runtime-files/quarantine/elite_runtime_coding_agent_A1.ts.docx",
+    "markdown": "standalone/runtime-files/quarantine/elite_runtime_coding_agent_A1.ts.md",
+    "agentTs": "standalone/runtime-files/agents/elite_runtime_coding_agent_A1.ts_Agent.ts",
+    "metrics": {
+      "entropy": 0.568,
+      "branches": 7
+    },
+    "manifestFlagged": false,
+    "generatedAt": "2025-09-23T21:23:47.907Z"
+  },
+  {
+    "runtimeId": "CodeDocumentationAgent.ts",
+    "sourceDocx": "standalone/runtime-files/quarantine/CodeDocumentationAgent.ts.docx",
+    "markdown": "standalone/runtime-files/quarantine/CodeDocumentationAgent.ts.md",
+    "agentTs": "standalone/runtime-files/agents/CodeDocumentationAgent.ts_Agent.ts",
+    "metrics": {
+      "entropy": 0.623,
+      "branches": 3
+    },
+    "manifestFlagged": false,
+    "generatedAt": "2025-09-23T21:23:47.804Z"
+  },
+  {
+    "runtimeId": "mindmap_intent_parsing_enhancement_2eb6ad_Agent.test.ts",
+    "sourceDocx": "standalone/runtime-files/quarantine/mindmap_intent_parsing_enhancement_2eb6ad_Agent.test.ts.docx",
+    "markdown": "standalone/runtime-files/quarantine/mindmap_intent_parsing_enhancement_2eb6ad_Agent.test.ts.md",
+    "agentTs": "standalone/runtime-files/agents/mindmap_intent_parsing_enhancement_2eb6ad_Agent.test.ts_Agent.ts",
+    "metrics": {
+      "entropy": 0.596,
+      "branches": 6
+    },
+    "manifestFlagged": false,
+    "generatedAt": "2025-09-23T21:22:32.875Z"
+  },
+  {
+    "runtimeId": "elite_runtime_coding_agent_A1.ts",
+    "sourceDocx": "standalone/runtime-files/quarantine/elite_runtime_coding_agent_A1.ts.docx",
+    "markdown": "standalone/runtime-files/quarantine/elite_runtime_coding_agent_A1.ts.md",
+    "agentTs": "standalone/runtime-files/agents/elite_runtime_coding_agent_A1.ts_Agent.ts",
+    "metrics": {
+      "entropy": 0.568,
+      "branches": 7
+    },
+    "manifestFlagged": false,
+    "generatedAt": "2025-09-23T21:22:32.849Z"
+  },
+  {
+    "runtimeId": "CodeDocumentationAgent.ts",
+    "sourceDocx": "standalone/runtime-files/quarantine/CodeDocumentationAgent.ts.docx",
+    "markdown": "standalone/runtime-files/quarantine/CodeDocumentationAgent.ts.md",
+    "agentTs": "standalone/runtime-files/agents/CodeDocumentationAgent.ts_Agent.ts",
+    "metrics": {
+      "entropy": 0.623,
+      "branches": 3
+    },
+    "manifestFlagged": false,
+    "generatedAt": "2025-09-23T21:22:32.725Z"
+  },
+  {
+    "runtimeId": "mindmap_intent_parsing_enhancement_2eb6ad_Agent.test.ts",
+    "sourceDocx": "standalone/runtime-files/quarantine/mindmap_intent_parsing_enhancement_2eb6ad_Agent.test.ts.docx",
+    "markdown": "standalone/runtime-files/quarantine/mindmap_intent_parsing_enhancement_2eb6ad_Agent.test.ts.md",
+    "agentTs": "standalone/runtime-files/agents/mindmap_intent_parsing_enhancement_2eb6ad_Agent.test.ts_Agent.ts",
+    "metrics": {
+      "entropy": 0.596,
+      "branches": 6
+    },
+    "manifestFlagged": false,
+    "generatedAt": "2025-09-23T21:20:59.127Z"
+  },
+  {
+    "runtimeId": "elite_runtime_coding_agent_A1.ts",
+    "sourceDocx": "standalone/runtime-files/quarantine/elite_runtime_coding_agent_A1.ts.docx",
+    "markdown": "standalone/runtime-files/quarantine/elite_runtime_coding_agent_A1.ts.md",
+    "agentTs": "standalone/runtime-files/agents/elite_runtime_coding_agent_A1.ts_Agent.ts",
+    "metrics": {
+      "entropy": 0.568,
+      "branches": 7
+    },
+    "manifestFlagged": false,
+    "generatedAt": "2025-09-23T21:20:59.095Z"
+  },
+  {
+    "runtimeId": "CodeDocumentationAgent.ts",
+    "sourceDocx": "standalone/runtime-files/quarantine/CodeDocumentationAgent.ts.docx",
+    "markdown": "standalone/runtime-files/quarantine/CodeDocumentationAgent.ts.md",
+    "agentTs": "standalone/runtime-files/agents/CodeDocumentationAgent.ts_Agent.ts",
+    "metrics": {
+      "entropy": 0.623,
+      "branches": 3
+    },
+    "manifestFlagged": false,
+    "generatedAt": "2025-09-23T21:20:58.915Z"
+  }
+]

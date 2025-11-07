@@ -1,0 +1,72 @@
+# Security Scanning Configuration for Flowomatic Deployment Suite
+
+# Trivy configuration for container scanning
+trivy:
+  severity: "HIGH,CRITICAL"
+  ignore-unfixed: true
+  format: "sarif"
+  output: "trivy-results.sarif"
+
+# Snyk configuration
+snyk:
+  severity-threshold: "high"
+  fail-on: "upgradable"
+
+# OWASP ZAP configuration for API testing
+zap:
+  spider:
+    maxDuration: 2
+    maxDepth: 5
+  active-scan:
+    maxDuration: 10
+  alerts:
+    ignore:
+      - "10020"  # XSS in path
+      - "10021"  # XSS in query
+    threshold: "medium"
+    strength: "medium"
+
+# Dependency check configuration
+dependency-check:
+  project: "Flowomatic"
+  scan: "."
+  format: "ALL"
+  failOnCVSS: 7.0
+  suppression: "security/suppression.xml"
+
+# CodeQL configuration
+codeql:
+  languages:
+    - javascript
+    - python
+  queries: security-and-quality
+  packs:
+    - codeql/javascript-queries
+    - codeql/python-queries
+
+# Secret scanning
+secrets:
+  patterns:
+    - "api[_-]?key"
+    - "secret[_-]?key"
+    - "password"
+    - "token"
+    - "private[_-]?key"
+  exclude:
+    - "**/node_modules/**"
+    - "**/dist/**"
+    - "**/*.test.*"
+    - "**/*.spec.*"
+
+# Compliance checks
+compliance:
+  frameworks:
+    - "SOC2"
+    - "GDPR"
+    - "CCPA"
+  checks:
+    - encryption-at-rest
+    - encryption-in-transit
+    - access-controls
+    - audit-logging
+    - data-retention

@@ -1,0 +1,77 @@
+{
+  "source": "IntegrationPlan.rtf",
+  "generatedAt": "2025-09-23T00:00:00.000Z",
+  "constellation": "Hybrid Sovereign Mesh",
+  "core": {
+    "scrolls": {
+      "origin": "Mindmap-generated",
+      "function": "Trigger agents, vault logic, and Mutation Ledger entries",
+      "metadata": ["domain", "tier", "ancestry", "mutationId"]
+    },
+    "agents": {
+      "origin": "Mindmap scaffolding",
+      "function": "Audit, mint, deploy, narrate",
+      "runtime": "Flowomatic dispatch",
+      "subdomain": "agent.nftbtc.online"
+    },
+    "vault": {
+      "contract": "VaultScrollNFTBTC",
+      "function": "Gate contributor tiers, trigger minting, log scrolls",
+      "subdomain": "vault.nftbtc.online"
+    }
+  },
+  "integration": {
+    "flowomatic": {
+      "jobQueue": "runtime-files/jobs",
+      "autoDispatch": true,
+      "auditLoop": "SmartContractAuditor.ts",
+      "mintTrigger": "MintNFTAgent.ts",
+      "tokenThresholds": {
+        "dispatch": 1,
+        "audit": 10,
+        "mint": 100
+      }
+    }
+  },
+  "mutationLedger": {
+    "logScrolls": true,
+    "logAgentActivations": true,
+    "logVaultTierUpgrades": true,
+    "logAuditFindings": true,
+    "logMintEvents": true
+  },
+  "frontend": {
+    "dashboard": {
+      "renderScrollAncestry": true,
+      "renderAgentActivity": true,
+      "renderVaultStatus": true,
+      "renderMutationLedger": true
+    },
+    "mintPage": {
+      "tierGated": true,
+      "scrollMetadataVisible": true,
+      "agentTriggerVisible": true
+    },
+    "auditPage": {
+      "realTimeProgress": true,
+      "syntaxHighlighting": true,
+      "dragDropUpload": true,
+      "animatedParticles": true
+    }
+  },
+  "blockchain": {
+    "layer": "Scroll-sealed sovereign chain",
+    "coin": "NFTBTC",
+    "explorer": "chain.nftbtc.online/explorer",
+    "validatorLogic": "Vault + Mutation Ledger consensus"
+  },
+  "flowomaticTokenControl": {
+    "enabled": true,
+    "enforcement": "Agents check FlowomaticToken.balanceOf(sender) before executing",
+    "tiers": [
+      { "name": "Basic Trigger", "threshold": 1, "effect": "agent dispatch" },
+      { "name": "Audit Unlock", "threshold": 10, "effect": "full GPT-4 + Slither scan" },
+      { "name": "Mint Ritual", "threshold": 100, "effect": "contributor-tier NFT mint" }
+    ]
+  }
+}

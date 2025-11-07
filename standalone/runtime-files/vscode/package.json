@@ -1,5 +1,168 @@
 {
-	"name": "vscode",
+	"name": "nftbtc-monitoring",
+	"displayName": "NFTBTC Hybrid Blockchain Monitor",
+	"description": "Advanced monitoring dashboard for NFTBTC hybrid blockchain with real-time metrics and AI agent performance tracking",
+	"publisher": "nftbtc",
 	"version": "1.0.0",
-	"main": "index.js"
+	"engines": {
+		"vscode": "^1.74.0"
+	},
+	"categories": [
+		"Other",
+		"Debuggers",
+		"Data Science"
+	],
+	"keywords": [
+		"blockchain",
+		"nftbtc",
+		"hybrid",
+		"monitoring",
+		"ai",
+		"agents",
+		"evm",
+		"cryptocurrency",
+		"defi"
+	],
+	"main": "dist/extension.js",
+	"contributes": {
+		"commands": [
+			{
+				"command": "nftbtc.showMonitoring",
+				"title": "Show NFTBTC Monitoring Dashboard",
+				"category": "NFTBTC"
+			},
+			{
+				"command": "nftbtc.startMonitoring",
+				"title": "Start NFTBTC Monitoring",
+				"category": "NFTBTC"
+			},
+			{
+				"command": "nftbtc.stopMonitoring",
+				"title": "Stop NFTBTC Monitoring",
+				"category": "NFTBTC"
+			},
+			{
+				"command": "nftbtc.exportMetrics",
+				"title": "Export NFTBTC Metrics",
+				"category": "NFTBTC"
+			},
+			{
+				"command": "nftbtc.clearAlerts",
+				"title": "Clear NFTBTC Alerts",
+				"category": "NFTBTC"
+			},
+			{
+				"command": "solidity.compile",
+				"title": "Compile Solidity Contract",
+				"category": "Solidity"
+			},
+			{
+				"command": "solidity.audit",
+				"title": "Audit Solidity Contract (Premium)",
+				"category": "Solidity"
+			},
+			{
+				"command": "solidity.deploy",
+				"title": "Deploy Solidity Contract (Premium)",
+				"category": "Solidity"
+			},
+			{
+				"command": "solidity.troubleshoot",
+				"title": "Comprehensive Solidity Troubleshooting",
+				"category": "Solidity"
+			},
+			{
+				"command": "solidity.showAgentDashboard",
+				"title": "Show Solidity Agent Dashboard",
+				"category": "Solidity"
+			},
+			{
+				"command": "solidity.showCompilationErrors",
+				"title": "Show Compilation Errors",
+				"category": "Solidity"
+			},
+			{
+				"command": "solidity.showTokenUsage",
+				"title": "Show Token Usage History",
+				"category": "Solidity"
+			}
+		],
+		"menus": {
+			"explorer/context": [
+				{
+					"when": "resourceExtname == '.json'",
+					"command": "nftbtc.exportMetrics",
+					"group": "nftbtc"
+				}
+			]
+		},
+		"views": {
+			"explorer": [
+				{
+					"id": "nftbtc-monitoring",
+					"name": "NFTBTC Monitor"
+				}
+			]
+		},
+		"configuration": {
+			"type": "object",
+			"title": "NFTBTC Hybrid Blockchain Monitor",
+			"properties": {
+				"nftbtc.monitoring.enabled": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable NFTBTC monitoring on startup"
+				},
+				"nftbtc.monitoring.updateInterval": {
+					"type": "number",
+					"default": 2000,
+					"description": "Update interval in milliseconds"
+				},
+				"nftbtc.monitoring.autoExport": {
+					"type": "boolean",
+					"default": false,
+					"description": "Automatically export metrics to file"
+				},
+				"nftbtc.monitoring.alertThresholds": {
+					"type": "object",
+					"default": {
+						"cpuUsage": 80,
+						"memoryUsage": 90,
+						"agentPerformance": 0.7,
+						"blockchainHealth": 0.8
+					},
+					"description": "Alert thresholds for various metrics"
+				}
+			}
+		}
+	},
+	"scripts": {
+		"build": "webpack --mode production",
+		"package": "vsce package",
+		"publish": "vsce publish",
+		"audit": "npm audit",
+		"audit:fix": "npm audit fix",
+		"test": "echo \"Error: no test specified\" && exit 1"
+	},
+	"devDependencies": {
+		"@types/node": "^20.0.0",
+		"@types/vscode": "^1.74.0",
+		"webpack": "^5.97.1",
+		"webpack-cli": "^5.1.4",
+		"@vscode/vsce": "^3.2.1"
+	},
+	"dependencies": {
+		"chart.js": "^4.4.6",
+		"lodash": "^4.17.21"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/nftbtc/hybrid-blockchain"
+	},
+	"author": "NFTBTC Team",
+	"license": "MIT",
+	"bugs": {
+		"url": "https://github.com/nftbtc/hybrid-blockchain/issues"
+	},
+	"homepage": "https://nftbtc.com"
 }
